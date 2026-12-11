@@ -16,10 +16,18 @@ test('Verify whether the product details are displayed correctly', async ({ logg
 test('Verify the user can add items to the cart and go to checkout', async ({ loggedInPage: page, homePage, cartPage }) => {
     await homePage.clickAddToCartButtonOfProduct(product.name);
     await expect(homePage.cartBadge).toBeVisible();
-
     await cartPage.shoppingCartIcon.click();
     await expect(cartPage.getProductName(product.name)).toBeVisible();
-
     await cartPage.tapCheckoutButton();
     await expect(page).toHaveURL(routes.checkoutInfo);
+});
+
+test("Verify user can remove items from the cart", async ({ loggedInPage: page, homePage, cartPage }) => {
+    await homePage.clickAddToCartButtonOfProduct(product.name);
+    await expect(homePage.cartBadge).toBeVisible();
+    await cartPage.shoppingCartIcon.click();
+    await expect(cartPage.getProductName(product.name)).toBeVisible();
+    await cartPage.tapRemoveButton();
+    await expect(cartPage.getProductName(product.name)).not.toBeVisible();
+
 });

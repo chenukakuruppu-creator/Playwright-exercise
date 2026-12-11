@@ -10,6 +10,7 @@ export class HomePage {
     readonly resetAppStateLink: Locator;
     readonly closeMenuButton: Locator;
     readonly cartBadge: Locator;
+    readonly removeButton:Locator;
 
 
     constructor(page: Page) {
@@ -21,6 +22,7 @@ export class HomePage {
         this.resetAppStateLink = page.getByRole('link', { name: 'Reset App State' });
         this.closeMenuButton = page.getByRole('button', { name: 'Close Menu' });
         this.cartBadge = page.locator('[data-test="shopping-cart-badge"]');
+        this.removeButton = page.getByRole('button', { name: 'Remove' });
     }
 
     async verifyHamburgerMenuIsVisible(): Promise<boolean> {
@@ -94,6 +96,13 @@ export class HomePage {
 
     async verifyCartBadgeIsVisible(): Promise<boolean> {
         return await this.cartBadge.isVisible();
+    }
+
+    async tabRemoveButtonOfProduct(productName: string) {
+        const productItem = this.getProductItem(productName);
+        const removeButton = productItem.getByRole('button', { name: 'Remove' });
+        await removeButton.waitFor({ state: 'visible' });
+        await removeButton.click();
     }
 
 }

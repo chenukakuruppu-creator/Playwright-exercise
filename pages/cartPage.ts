@@ -5,11 +5,13 @@ export class CartPage {
     readonly page: Page;
     readonly shoppingCartIcon: Locator;
     readonly checkoutButton:Locator;
+    readonly removeButton:Locator;
 
     constructor(page: Page) {
         this.page = page;
         this.shoppingCartIcon = page.locator('.shopping_cart_link');
         this.checkoutButton = page.getByText("Checkout");
+        this.removeButton = page.getByRole('button', { name: 'Remove' });
     }
 
     getProductName(productName: string): Locator {
@@ -42,5 +44,10 @@ export class CartPage {
     async tapCheckoutButton(): Promise<void> {
         await this.checkoutButton.waitFor({ state: 'visible' });
         await this.checkoutButton.click();
+    }
+
+    async tapRemoveButton(){
+        await this.removeButton.waitFor({ state: 'visible' });
+        await this.removeButton.click();
     }
 }
