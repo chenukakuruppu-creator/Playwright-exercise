@@ -11,18 +11,20 @@ export class HomePage {
     readonly closeMenuButton: Locator;
     readonly cartBadge: Locator;
     readonly removeButton:Locator;
+    readonly hamburgerMenuButton: Locator;
 
 
     constructor(page: Page) {
         this.page = page;
         this.hamburgerMenu = page.getByRole('button', { name: 'Open Menu' });
-        this.allItemLink = page.getByRole('link', { name: 'All Items' });
+        this.allItemLink = page.getByRole('button', { name: 'All Items' });
         this.aboutLink = page.getByRole('link', { name: 'About' });
-        this.logoutLink = page.getByRole('link', { name: 'Logout' });
-        this.resetAppStateLink = page.getByRole('link', { name: 'Reset App State' });
+        this.logoutLink = page.getByRole('button', { name: 'Logout' });
+        this.resetAppStateLink = page.getByRole('button', { name: 'Reset App State' });
         this.closeMenuButton = page.getByRole('button', { name: 'Close Menu' });
         this.cartBadge = page.locator('[data-test="shopping-cart-badge"]');
         this.removeButton = page.getByRole('button', { name: 'Remove' });
+        this.hamburgerMenuButton = page.getByRole('button', { name: 'Open Menu' });
     }
 
     async verifyHamburgerMenuIsVisible(): Promise<boolean> {
@@ -103,6 +105,11 @@ export class HomePage {
         const removeButton = productItem.getByRole('button', { name: 'Remove' });
         await removeButton.waitFor({ state: 'visible' });
         await removeButton.click();
+    }
+
+    async tapHamburgerMenuButton(){
+        await this.hamburgerMenuButton.waitFor({ state: 'visible' });
+        await this.hamburgerMenuButton.click();
     }
 
 }

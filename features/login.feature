@@ -1,3 +1,4 @@
+@login
 Feature: Login Functionality
 
   Scenario: Successful login with valid credentials

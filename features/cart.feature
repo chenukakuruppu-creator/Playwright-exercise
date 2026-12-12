@@ -10,3 +10,9 @@ Feature: Shopping cart
     Then the cart badge should be visible
     When the user opens the shopping cart
     Then "Sauce Labs Backpack" should be displayed in the cart
+
+  Scenario: Remove a product from the cart
+    When the user adds "Sauce Labs Backpack" to the cart
+    And the user opens the shopping cart
+    And the user removes "Sauce Labs Backpack" from the cart
+    Then "Sauce Labs Backpack" should not be displayed in the cart

@@ -43,3 +43,24 @@ Then(
         ).toBeVisible();
     }
 );
+
+When(
+    'the user removes {string} from the cart',
+    async function (this: LoginWorld, productName: string) {
+        const cartPage = new CartPage(this.page);
+
+        await cartPage.getCartItem(productName)
+            .getByRole('button', { name: 'Remove' })
+            .click();
+    }
+);
+
+Then(
+    '{string} should not be displayed in the cart',
+    async function (this: LoginWorld, productName: string) {
+        const cartPage = new CartPage(this.page);
+        await expect(
+            cartPage.getProductName(productName)
+        ).not.toBeVisible();
+    }
+);

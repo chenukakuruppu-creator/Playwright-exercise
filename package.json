@@ -5,7 +5,9 @@
   "main": "index.js",
   "scripts": {
     "test:bdd": "cucumber-js --config cucumber.cjs",
-    "test:bdd:checkout": "cucumber-js --config cucumber.cjs --tags @checkout"
+    "test:bdd:checkout": "cucumber-js --config cucumber.cjs --tags @checkout",
+    "test:bdd:login": "cucumber-js --config cucumber.cjs --tags @login",
+    "test:bdd:home": "cucumber-js --config cucumber.cjs --tags @home"
   },
   "keywords": [],
   "author": "",
